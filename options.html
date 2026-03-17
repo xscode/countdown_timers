@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Countdown Timers — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">⏱</span>
+          <div>
+            <h1 class="title">Countdown Timers</h1>
+            <p class="subtitle">Manage your custom timers</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">YOUR TIMERS</h2>
+          <button class="btn-add" id="btn-add">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Timer
+          </button>
+        </div>
+
+        <div id="timers-list" class="timers-list">
+          <!-- Timer rows injected here -->
+        </div>
+
+        <div id="empty-state" class="empty-state hidden">
+          <div class="empty-icon">⏳</div>
+          <p>No timers configured</p>
+          <p class="empty-hint">Click "Add Timer" to get started</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal-overlay hidden" id="modal-overlay">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="modal-title">Add Timer</h3>
+          <button class="modal-close" id="modal-close">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="field">
+            <label class="label" for="input-name">Timer Name</label>
+            <input class="input" type="text" id="input-name" placeholder="e.g. Pasta, Tea, Pomodoro…" maxlength="40">
+          </div>
+          <div class="field">
+            <label class="label">Duration</label>
+            <div class="duration-row">
+              <div class="duration-group">
+                <input class="input input-num" type="number" id="input-minutes" min="0" max="999" value="5" placeholder="0">
+                <span class="duration-label">min</span>
+              </div>
+              <span class="duration-sep">:</span>
+              <div class="duration-group">
+                <input class="input input-num" type="number" id="input-seconds" min="0" max="59" value="0" placeholder="0">
+                <span class="duration-label">sec</span>
+              </div>
+            </div>
+          </div>
+          <p class="error hidden" id="form-error"></p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancel" id="btn-cancel">Cancel</button>
+          <button class="btn-save" id="btn-save">Save Timer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

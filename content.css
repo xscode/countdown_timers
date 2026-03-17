@@ -1,0 +1,104 @@
+#ct-bar-root {
+  all: initial;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2147483647;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+#ct-bar {
+  pointer-events: all;
+  display: flex;
+  align-items: stretch;
+  gap: 1px;
+  background: #0a0a16;
+  border-top: 1px solid #252540;
+  border-left: 1px solid #252540;
+  border-right: 1px solid #252540;
+  border-radius: 14px 14px 0 0;
+  overflow: hidden;
+  box-shadow: 0 -6px 32px rgba(0,0,0,0.6);
+  max-width: 100vw;
+  flex-wrap: nowrap;
+}
+
+#ct-bar.ct-hidden { display: none; }
+
+.ct-timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  cursor: pointer;
+  background: #0d0d1c;
+  border-right: 1px solid #1a1a30;
+  min-width: 130px;
+  transition: background 0.15s;
+  position: relative;
+  user-select: none;
+  gap: 3px;
+}
+
+.ct-timer:last-child { border-right: none; }
+.ct-timer:hover { background: #13132a; }
+.ct-timer.ct-running { background: #0a1a12; }
+.ct-timer.ct-running:hover { background: #0d2018; }
+
+.ct-timer-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: #22c55e;
+  transition: width 0.1s linear;
+}
+
+.ct-idle .ct-timer-bar {
+  background: #f59e0b;
+  width: 100% !important;
+}
+
+.ct-running .ct-timer-bar { background: #22c55e; }
+
+.ct-digits {
+  font-family: 'Courier New', Consolas, 'SF Mono', monospace;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: #f1f5f9;
+  font-variant-numeric: tabular-nums;
+}
+
+.ct-running .ct-digits { color: #22c55e; }
+
+.ct-name {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #4a5568;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
+}
+
+.ct-running .ct-name { color: #2d6a40; }
+
+.ct-play-hint {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  font-size: 8px;
+  color: #2d3748;
+  line-height: 1;
+}
+
+.ct-running .ct-play-hint { color: #1a4a2a; }
